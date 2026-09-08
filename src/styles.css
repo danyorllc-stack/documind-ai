@@ -1,0 +1,390 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant light (&:where(.light, .light *));
+
+@theme inline {
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-violet: var(--violet);
+  --color-cyan: var(--cyan);
+}
+
+/* ============================================================
+   DARK — Midnight Violet Aurora (default)
+   ============================================================ */
+:root,
+:root.dark {
+  --radius: 0.85rem;
+
+  --background: oklch(0.06 0.01 285);
+  --foreground: oklch(0.97 0.01 285);
+
+  --card: oklch(0.11 0.03 285 / 55%);
+  --card-foreground: oklch(0.97 0.01 285);
+
+  --popover: oklch(0.11 0.03 285);
+  --popover-foreground: oklch(0.97 0.01 285);
+
+  --primary: oklch(0.68 0.24 300);
+  --primary-foreground: oklch(0.08 0 0);
+
+  --secondary: oklch(0.18 0.04 285);
+  --secondary-foreground: oklch(0.97 0.01 285);
+
+  --muted: oklch(0.15 0.03 285);
+  --muted-foreground: oklch(0.7 0.03 285);
+
+  --accent: oklch(0.78 0.18 210);
+  --accent-foreground: oklch(0.08 0 0);
+
+  --destructive: oklch(0.65 0.24 25);
+  --destructive-foreground: oklch(0.98 0 0);
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.68 0.24 300 / 60%);
+
+  --violet: oklch(0.68 0.24 300);
+  --cyan: oklch(0.78 0.18 210);
+
+  --glass-bg: color-mix(in oklab, oklch(0.14 0.04 285) 55%, transparent);
+  --glass-bg-strong: color-mix(in oklab, oklch(0.12 0.04 285) 75%, transparent);
+  --glass-border: oklch(1 0 0 / 10%);
+  --glass-highlight: oklch(1 0 0 / 6%);
+  --glass-shadow: 0 20px 60px -20px oklch(0 0 0 / 60%);
+
+  --page-bg: transparent;
+
+  --gradient-aurora: radial-gradient(1200px 600px at 15% 10%, oklch(0.35 0.22 300 / 45%), transparent 60%),
+    radial-gradient(900px 500px at 90% 20%, oklch(0.4 0.18 210 / 35%), transparent 60%),
+    radial-gradient(800px 600px at 60% 100%, oklch(0.35 0.22 320 / 40%), transparent 60%);
+
+  --glow-violet: 0 0 24px oklch(0.68 0.24 300 / 45%), 0 0 60px oklch(0.68 0.24 300 / 25%);
+  --glow-cyan: 0 0 24px oklch(0.78 0.18 210 / 45%), 0 0 60px oklch(0.78 0.18 210 / 20%);
+}
+
+/* ============================================================
+   LIGHT — Dawn Violet
+   ============================================================ */
+:root.light {
+  --background: oklch(0.98 0.01 285);
+  --foreground: oklch(0.1 0.02 285);
+
+  --card: oklch(1 0 0 / 65%);
+  --card-foreground: oklch(0.1 0.02 285);
+
+  --popover: oklch(0.99 0.01 285);
+  --popover-foreground: oklch(0.1 0.02 285);
+
+  --primary: oklch(0.54 0.22 300);
+  --primary-foreground: oklch(0.98 0 0);
+
+  --secondary: oklch(0.94 0.02 285);
+  --secondary-foreground: oklch(0.1 0.02 285);
+
+  --muted: oklch(0.94 0.02 285);
+  --muted-foreground: oklch(0.26 0.025 285);
+
+  --accent: oklch(0.55 0.16 210);
+  --accent-foreground: oklch(0.98 0 0);
+
+  --destructive: oklch(0.55 0.24 25);
+  --destructive-foreground: oklch(0.98 0 0);
+
+  --border: oklch(0.1 0.02 285 / 16%);
+  --input: oklch(0.1 0.02 285 / 14%);
+  --ring: oklch(0.54 0.22 300 / 50%);
+
+  --violet: oklch(0.54 0.22 300);
+  --cyan: oklch(0.55 0.16 210);
+
+  --glass-bg: color-mix(in oklab, oklch(1 0 0) 60%, transparent);
+  --glass-bg-strong: color-mix(in oklab, oklch(1 0 0) 80%, transparent);
+  --glass-border: oklch(0.2 0.03 285 / 12%);
+  --glass-highlight: oklch(1 0 0 / 40%);
+  --glass-shadow: 0 20px 60px -25px oklch(0.2 0.05 285 / 25%);
+
+  --page-bg: transparent;
+
+  --glow-violet: 0 0 24px oklch(0.54 0.22 300 / 35%), 0 0 60px oklch(0.54 0.22 300 / 18%);
+  --glow-cyan: 0 0 24px oklch(0.55 0.16 210 / 35%), 0 0 60px oklch(0.55 0.16 210 / 18%);
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  html { color-scheme: dark; transition: color 0.3s ease, background-color 0.3s ease; }
+  html.light { color-scheme: light; }
+
+  * { border-color: var(--color-border); }
+
+  body {
+    background-color: var(--page-bg);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01", "ss03";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: color 0.3s ease;
+  }
+
+  /* Focus ring — accessible & on-brand */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--violet) 35%, transparent);
+    color: var(--foreground);
+  }
+}
+
+/* ============================================================
+   Light-mode legibility — opacity-based text hierarchy fades
+   into the white background. Force full-color text with a
+   darker muted tone so hierarchy is preserved and readable.
+   ============================================================ */
+:root.light .text-foreground\/70,
+:root.light .text-foreground\/75,
+:root.light .text-foreground\/80,
+:root.light .text-foreground\/85,
+:root.light .text-foreground\/90 {
+  color: var(--foreground);
+}
+:root.light .text-muted-foreground\/60,
+:root.light .text-muted-foreground\/70,
+:root.light .text-muted-foreground\/80 {
+  color: oklch(0.18 0.025 285);
+}
+:root.light .text-muted-foreground {
+  color: oklch(0.14 0.02 285);
+}
+/* Boost body text against the galaxy nebula bg */
+:root.light h1,
+:root.light h2,
+:root.light h3 {
+  color: var(--foreground);
+}
+/* Strengthen glass surfaces so cards read against the light nebula */
+:root.light {
+  --glass-bg: color-mix(in oklab, oklch(1 0 0) 82%, transparent);
+  --glass-bg-strong: color-mix(in oklab, oklch(1 0 0) 92%, transparent);
+  --glass-border: oklch(0.2 0.03 285 / 18%);
+}
+
+/* ============================================================
+   Glass system — reusable utilities
+   ============================================================ */
+@utility glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    var(--glass-shadow);
+}
+
+@utility glass-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    var(--glass-shadow);
+}
+
+@utility glass-subtle {
+  background: color-mix(in oklab, var(--glass-bg) 40%, transparent);
+  backdrop-filter: blur(14px) saturate(130%);
+  border: 1px solid color-mix(in oklab, var(--glass-border) 60%, transparent);
+}
+
+@utility glow-violet { box-shadow: var(--glow-violet); }
+@utility glow-cyan   { box-shadow: var(--glow-cyan); }
+
+@utility text-gradient {
+  background: linear-gradient(90deg, var(--violet), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-brand-gradient {
+  background: linear-gradient(135deg, var(--violet), var(--cyan));
+}
+
+@utility hover-lift {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  &:hover { transform: translateY(-3px); box-shadow: var(--glow-violet); }
+}
+
+/* ============================================================
+   Motion — premium keyframes
+   ============================================================ */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@utility shimmer {
+  background: linear-gradient(90deg,
+    color-mix(in oklab, var(--foreground) 5%, transparent) 0%,
+    color-mix(in oklab, var(--violet) 40%, transparent) 50%,
+    color-mix(in oklab, var(--foreground) 5%, transparent) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--violet) 45%, transparent); }
+  50% { box-shadow: 0 0 0 12px color-mix(in oklab, var(--violet) 0%, transparent); }
+}
+@utility pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) }
+  50% { transform: translateY(-6px) }
+}
+@utility float-slow { animation: float-slow 6s ease-in-out infinite; }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@utility fade-up { animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4 }
+  30% { transform: translateY(-4px); opacity: 1 }
+}
+@utility typing-dot { animation: typing-bounce 1.2s ease-in-out infinite; }
+
+@keyframes progress-indet {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+
+/* ============================================================
+   Premium landing utilities
+   ============================================================ */
+@utility card-premium {
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  border-radius: 1.25rem;
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    var(--glass-shadow);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s ease,
+              border-color 0.35s ease;
+  &:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in oklab, var(--violet) 45%, transparent);
+    box-shadow:
+      inset 0 1px 0 var(--glass-highlight),
+      0 30px 80px -30px color-mix(in oklab, var(--violet) 40%, transparent),
+      0 0 0 1px color-mix(in oklab, var(--violet) 25%, transparent);
+  }
+}
+
+@utility mesh-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+}
+
+@utility ring-brand {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, var(--violet), var(--cyan));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.7;
+  }
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@utility marquee-track { animation: marquee 40s linear infinite; }
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+@utility text-gradient-animated {
+  background: linear-gradient(90deg, var(--violet), var(--cyan), var(--violet));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift 6s ease-in-out infinite;
+}
+
+@keyframes orb-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(24px, -18px) scale(1.06); }
+  66%      { transform: translate(-16px, 22px) scale(0.96); }
+}
+@utility orb-drift { animation: orb-drift 14s ease-in-out infinite; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--violet) 30%, transparent);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--violet) 50%, transparent);
+}
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Reduced motion — kill the loud stuff */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

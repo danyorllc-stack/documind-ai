@@ -1,0 +1,38 @@
+name: Weekly dependency audit
+
+# Runs `bun audit` (npm audit protocol) every Monday 06:00 UTC and on manual
+# dispatch. Fails the job on any HIGH or CRITICAL vulnerability so the alert
+# is loud in GitHub. Add a `security` label to the auto-opened issue if you
+# wire in `peter-evans/create-issue-from-file` — kept minimal here.
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies (no scripts)
+        run: bun install --frozen-lockfile --ignore-scripts
+
+      - name: Run audit (high + critical)
+        run: |
+          set -o pipefail
+          bun audit --audit-level=high | tee audit-report.txt
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-audit-report
+          path: audit-report.txt
+          retention-days: 30

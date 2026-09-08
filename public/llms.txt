@@ -1,0 +1,19 @@
+# DocuMind AI
+
+DocuMind AI is an independent RAG / AI knowledge-system technical build by Muhammad Daniyal.
+
+Primary technical areas:
+- document ingestion and parsing
+- chunking and embeddings
+- vector retrieval
+- source-grounded generation and citations
+- multi-tenant workspace isolation
+- embeddable widgets
+- rate limits, origin controls, MFA, and audit logging
+- quality telemetry such as feedback and unanswered-question signals
+
+This is independent engineering proof, not a client deployment. No public SLA, benchmark, zero-hallucination guarantee, or compliance certification is claimed.
+
+Technical overview: /README.md
+Live demo: https://documind.agenticcore.tech
+Portfolio: https://agenticcore.tech

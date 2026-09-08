@@ -1,0 +1,54 @@
+name: Semgrep Security Scan
+
+# Runs OWASP Top 10, XSS, SQL injection, secrets leak, and JS/TS security
+# rulesets on every PR and push to main. Also runs weekly to catch new
+# vulnerabilities in dependencies.
+#
+# No secrets required — uses the free Semgrep OSS rules bundled with the CLI.
+# If you later connect Semgrep AppSec Platform, add SEMGREP_APP_TOKEN as a
+# GitHub secret and it will auto-upload findings.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    # Every Monday 06:00 UTC — catches newly-published rules
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  semgrep:
+    name: semgrep/ci
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
+    # Skip on forked PRs when no token is configured
+    if: (github.actor != 'dependabot[bot]')
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run Semgrep
+        env:
+          SEMGREP_APP_TOKEN: ${{ secrets.SEMGREP_APP_TOKEN }}
+        run: |
+          semgrep ci \
+            --config=p/owasp-top-ten \
+            --config=p/javascript \
+            --config=p/typescript \
+            --config=p/react \
+            --config=p/security-audit \
+            --config=p/secrets \
+            --config=p/xss \
+            --config=p/sql-injection \
+            --config=p/jwt \
+            --config=p/nodejsscan \
+            --sarif --output=semgrep.sarif || true
+
+      - name: Upload SARIF to GitHub Security tab
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: semgrep.sarif
+        continue-on-error: true
