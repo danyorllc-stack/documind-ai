@@ -6,6 +6,7 @@ DocuMind explores document ingestion, chunking, embeddings, retrieval, source-gr
 > **Status:** Independent technical/product build. Not a client deployment.  
 > **Live demo:** https://trydocumind.dev
 > **Primary stack:** TypeScript, React, TanStack Start, Supabase/Postgres + pgvector-style retrieval RPCs, direct AI gateway APIs, Zod, Cloudflare Turnstile.
+
 Source code is not public. This repository is a public review copy, not the real source code and not an exact deployment snapshot.
 
 ## What this repository demonstrates
